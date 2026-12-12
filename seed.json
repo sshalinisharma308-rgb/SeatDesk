@@ -2021,121 +2021,121 @@
  ],
  "users": [
   {
-   "email": "ops.manager@seatdesk.test",
+   "email": "ops.manager@example.com",
    "full_name": "Ops Manager",
    "id": 1,
    "role": "operator"
   },
   {
-   "email": "ops.lead@seatdesk.test",
+   "email": "ops.lead@example.com",
    "full_name": "Ops Lead",
    "id": 2,
    "role": "operator"
   },
   {
-   "email": "conductor.one@seatdesk.test",
+   "email": "conductor.one@example.com",
    "full_name": "Conductor One",
    "id": 3,
    "role": "conductor"
   },
   {
-   "email": "conductor.two@seatdesk.test",
+   "email": "conductor.two@example.com",
    "full_name": "Conductor Two",
    "id": 4,
    "role": "conductor"
   },
   {
-   "email": "aarav@mail.test",
+   "email": "aarav@mail.com",
    "full_name": "Aarav Rao",
    "id": 5,
    "role": "passenger"
   },
   {
-   "email": "diya@mail.test",
+   "email": "diya@mail.com",
    "full_name": "Diya Rao",
    "id": 6,
    "role": "passenger"
   },
   {
-   "email": "kabir@mail.test",
+   "email": "kabir@mail.com",
    "full_name": "Kabir Rao",
    "id": 7,
    "role": "passenger"
   },
   {
-   "email": "meera@mail.test",
+   "email": "meera@mail.com",
    "full_name": "Meera Rao",
    "id": 8,
    "role": "passenger"
   },
   {
-   "email": "rohan@mail.test",
+   "email": "rohan@mail.com",
    "full_name": "Rohan Rao",
    "id": 9,
    "role": "passenger"
   },
   {
-   "email": "isha@mail.test",
+   "email": "isha@mail.com",
    "full_name": "Isha Rao",
    "id": 10,
    "role": "passenger"
   },
   {
-   "email": "vivaan@mail.test",
+   "email": "vivaan@mail.com",
    "full_name": "Vivaan Rao",
    "id": 11,
    "role": "passenger"
   },
   {
-   "email": "anaya@mail.test",
+   "email": "anaya@mail.com",
    "full_name": "Anaya Rao",
    "id": 12,
    "role": "passenger"
   },
   {
-   "email": "arjun@mail.test",
+   "email": "arjun@mail.com",
    "full_name": "Arjun Rao",
    "id": 13,
    "role": "passenger"
   },
   {
-   "email": "saanvi@mail.test",
+   "email": "saanvi@mail.com",
    "full_name": "Saanvi Rao",
    "id": 14,
    "role": "passenger"
   },
   {
-   "email": "dev@mail.test",
+   "email": "dev@mail.com",
    "full_name": "Dev Rao",
    "id": 15,
    "role": "passenger"
   },
   {
-   "email": "tara@mail.test",
+   "email": "tara@mail.com",
    "full_name": "Tara Rao",
    "id": 16,
    "role": "passenger"
   },
   {
-   "email": "ishaan@mail.test",
+   "email": "ishaan@mail.com",
    "full_name": "Ishaan Rao",
    "id": 17,
    "role": "passenger"
   },
   {
-   "email": "riya@mail.test",
+   "email": "riya@mail.com",
    "full_name": "Riya Rao",
    "id": 18,
    "role": "passenger"
   },
   {
-   "email": "nikhil@mail.test",
+   "email": "nikhil@mail.com",
    "full_name": "Nikhil Rao",
    "id": 19,
    "role": "passenger"
   },
   {
-   "email": "pooja@mail.test",
+   "email": "pooja@mail.com",
    "full_name": "Pooja Rao",
    "id": 20,
    "role": "passenger"

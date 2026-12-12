@@ -1,11 +1,12 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Integer, String
+from sqlalchemy.orm import mapped_column
 from app.database.connection import Base
 
 
 class Route(Base):
     __tablename__ = "routes"
 
-    id = Column(Integer, primary_key=True, index=True)
-    origin = Column(String(50), nullable=False)
-    destination = Column(String(50), nullable=False)
-    distance_km = Column(Integer, nullable=False)
+    id = mapped_column(Integer, primary_key=True, index=True)
+    origin = mapped_column(String(50), nullable=False)
+    destination = mapped_column(String(50), nullable=False)
+    distance_km = mapped_column(Integer, nullable=False)

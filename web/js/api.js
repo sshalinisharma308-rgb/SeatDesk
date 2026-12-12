@@ -1,6 +1,5 @@
 const API_BASE_URL = "http://127.0.0.1:8000";
 
-// Fetch available trips
 function getTrips(params = {}) {
     const query = [];
 
@@ -21,9 +20,8 @@ function getTrips(params = {}) {
     return fetch(url);
 }
 
-// Login user
 function loginUser(email, password) {
-    return fetch(`${API_BASE_URL}/users/login`, {
+    return fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -32,8 +30,7 @@ function loginUser(email, password) {
     });
 }
 
-// Create a booking
-function createBooking(tripId, passengerId, fare, token) {
+function createBooking(tripId, token) {
     return fetch(`${API_BASE_URL}/bookings/`, {
         method: "POST",
         headers: {
@@ -42,10 +39,7 @@ function createBooking(tripId, passengerId, fare, token) {
         },
         body: JSON.stringify({
             trip_id: Number(tripId),
-            passenger_id: Number(passengerId),
-            booking_seats: 1,
-            total_amount: Number(fare),
-            status: "confirmed"
+            seats: 1
         })
     });
 }

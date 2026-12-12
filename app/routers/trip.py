@@ -21,12 +21,15 @@ def get_trips(
     query = db.query(Trip, Route).join(
         Route, Trip.route_id == Route.id
     )
-    query = query.filter(Trip.departure_at >= "2026-12-01 09:00:00")
     if origin:
-        query = query.filter(Route.origin.ilike(f"%{origin}%"))
+       query = query.filter(
+        Route.origin.ilike(f"%{origin}%")
+    )
 
-    if destination:
-        query = query.filter(Route.destination.ilike(f"%{destination}%"))
+    if  destination:
+        query = query.filter(
+        Route.destination.ilike(f"%{destination}%")
+    )
 
     if max_fare is not None:
         query = query.filter(Trip.fare_inr <= max_fare)
@@ -49,7 +52,7 @@ def get_trips(
             "departure_at": trip.departure_at,
             "bus_type": trip.bus_type,
             "fare_inr": trip.fare_inr,
-            "seats_left": trip.total_seats - booked_seats
+            "seats_left": max(0,trip.total_seats - booked_seats)
         })
 
     return results

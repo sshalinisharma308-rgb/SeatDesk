@@ -1,109 +1,299 @@
-SeatDesk – Bus Booking Management System
+# SeatDesk – Bus Booking Management System
 
-1. Run
+## 1. Project Overview
 
-Backend
+SeatDesk is a bus booking management system developed using FastAPI, Python, SQLAlchemy, SQLite, HTML, CSS and JavaScript.
 
-Open the terminal in the main SeatDesk folder.
+The application supports user authentication, trip searching, seat booking, booking management, reports and AI-assisted trip search.
 
-Activate the virtual environment:
+## 2. Project Structure
 
+```text
+SeatDesk/
+├── app/
+│   ├── core/
+│   ├── database/
+│   ├── models/
+│   ├── routers/
+│   └── schemas/
+├── sql/
+├── web/
+│   ├── css/
+│   │   └── style.css
+│   ├── js/
+│   │   ├── api.js
+│   │   └── app.js
+│   └── index.html
+├── .env.example
+├── .gitignore
+├── main.py
+├── seed_data.py
+├── load_seed.py
+├── llm_client.py
+├── mock_llm.py
+├── advisories.py
+├── requirements.txt
+└── README.md
+```
+
+## 3. Requirements
+
+- Python 3.10 or later
+- pip
+- FastAPI
+- Uvicorn
+- SQLAlchemy
+- SQLite
+- Modern web browser
+
+## 4. Installation and Run Instructions
+
+Run all backend commands from the main SeatDesk folder.
+
+### Step 1: Create a virtual environment
+
+```powershell
+python -m venv venv
+```
+
+### Step 2: Activate the virtual environment
+
+```powershell
 .\venv\Scripts\Activate.ps1
+```
 
-Install dependencies if required:
+### Step 3: Install dependencies
 
-pip install fastapi uvicorn sqlalchemy bcrypt
+```powershell
+pip install -r requirements.txt
+```
 
-Start the backend:
+### Step 4: Configure environment variables
 
+Copy `.env.example` to `.env` and configure the required values.
+
+### Step 5: Initialize the database and seed data
+
+```powershell
+python load_seed.py
+```
+
+### Step 6: Start the backend
+
+```powershell
 python -m uvicorn main:app --reload
+```
 
-Backend URL: "http://127.0.0.1:8000"
+Backend URL:
 
-Swagger documentation: "http://127.0.0.1:8000/docs"
+http://127.0.0.1:8000
 
-Frontend
+Swagger API documentation:
+
+http://127.0.0.1:8000/docs
+
+### Step 7: Start the frontend
 
 Open a second terminal:
 
+```powershell
 cd web
 python -m http.server 5500
+```
 
-Frontend URL: "http://localhost:5500"
+Frontend URL:
 
-2. Configuration
+http://localhost:5500
 
-- Backend: FastAPI
-- Database: SQLite
-- ORM: SQLAlchemy
-- Authentication: JWT Bearer token
-- Frontend: HTML, CSS and JavaScript
-- CORS: Allows frontend origin "http://localhost:5500"
-- Seed data: "seed_data.py"
-- Database initialization: "load_seed.py"
+## 5. Configuration
 
-Demo login:
+Environment variables are configured using `.env`.
 
-- Email: "diya@mail.com"
-- Password: "SeatDesk@2026"
+| Variable | Purpose |
+|---|---|
+| DATABASE_URL | Database connection URL |
+| JWT_SECRET | Secret used for JWT authentication |
+| JWT_EXPIRE_MINUTES | JWT token expiry time |
+| LLM_MODE | LLM configuration mode |
+| GEMINI_API_KEY | Optional Gemini API key |
 
-3. API Endpoint Table
+Default database: SQLite.
 
-Method| Endpoint| Purpose
-GET| "/users/"| Get users
-GET| "/users/{user_id}"| Get user by ID
-POST| "/users/"| Create user
-POST| "/users/login"| User login
-GET| "/trips"| Search available trips
-POST| "/bookings/"| Create a booking
-GET| "/reports/1"| Report 1
-GET| "/reports/2"| Report 2
-GET| "/reports/3"| Report 3
-GET| "/reports/4"| Report 4
-GET| "/reports/5"| Report 5
+Default LLM mode: mock.
 
-4. Algorithms
+Never commit the private `.env` file or expose JWT secrets.
 
-- Trip search uses origin, destination and maximum-fare filters.
-- Fare validation checks for a positive whole number.
-- Available seats are calculated by subtracting held and confirmed booking seats from total seats.
-- Booking creation stores passenger, trip, seat count, amount and booking status.
+## 6. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| FastAPI | REST API development |
+| SQLAlchemy | ORM and database operations |
+| SQLite | Database |
+| JWT | Authentication |
+| bcrypt | Password hashing |
+| HTML | Frontend structure |
+| CSS | Frontend styling |
+| JavaScript | Frontend interaction |
+| Swagger UI | API testing |
+
+## 7. API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /auth/register | Register a user |
+| POST | /auth/login | User login |
+| GET | /auth/me | Current authenticated user |
+
+### Trips
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /trips | Search and filter trips |
+
+### Bookings
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /bookings/ | Create a booking |
+| GET | /bookings/ | Get bookings |
+| GET | /bookings/{booking_id} | Get booking by ID |
+
+### Routes
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /routes/{route_id}/timetable | Get route timetable |
+
+### Reports
+
+The application provides five report endpoints.
+
+Refer to the registered routes in `app/routers/reports.py` for their exact paths.
+
+### AI Search
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | /ai/search | AI-assisted trip search |
+
+### Advisories
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /advisories/search | Search travel advisories |
+
+## 8. Main Features
+
+- User registration and login.
+- JWT Bearer authentication.
+- Password hashing using bcrypt.
+- Trip searching by origin and destination.
+- Maximum-fare filtering.
+- Available-seat calculation.
+- Passenger booking creation.
+- Server-side booking fare calculation.
+- Booking status management.
+- Route timetable.
+- SQL reports.
+- AI-assisted trip search.
+- Advisory search.
+- Responsive trip-card frontend.
+
+## 9. Algorithms and Complexity
+
+| Algorithm | Purpose | Complexity |
+|---|---|---|
+| Merge sorted lists | Combine two sorted operator trip lists | O(n + m) |
+| Second highest fare | Find second highest fare | O(n log n) |
+| Duplicate bookings | Identify duplicate booking pairs | Depends on implementation |
+| Nested budget pairs | Find pairs within a budget | O(n²) |
+| Hashed budget pairs | Find pairs using a hash-based approach | O(n) expected, excluding output |
+
+## 10. Seed Data Verification
+
+The seed data checkpoint contains:
+
+| Record type | Count |
+|---|---:|
+| Users | 20 |
+| Routes | 10 |
+| Trips | 50 |
+| Bookings | 110 |
+| Ledger entries | 102 |
+
+These are the expected seed checkpoint counts.
+
+## 11. Verification Log
+
+### Frontend checks
+
+| Test | Description | Recorded result |
+|---|---|---|
+| F1 | Initial trip loading | Tested |
+| F2 | Pune to Goa search | Passed |
+| F3 | Invalid maximum fare | Passed |
+| F4 | Maximum-fare filtering | Passed |
+| F5 | No trips found | Tested |
+| F6 | Booking without login | Passed |
+| F7 | Login validation | Passed |
+| F8 | Access token storage | Passed |
+| F9 | Booking creation | Previously tested; final retest pending |
+| F10 | Available-seat count | Previously tested; final retest pending |
+
+### Backend and algorithm checks
+
+- C1: Algorithm checkpoint checks completed.
+- C2: Route timetable main check completed.
+- C3: AI trip search main check completed.
+- C4: Advisory search main check completed.
+
+### Database checks
+
+- Seed data loaded.
+- Expected record counts checked.
+- SQL reports R1–R5 require final output verification.
+
+### Final verification
+
+- FastAPI application startup: successful.
+- Swagger documentation: accessible.
+- Frontend files: reviewed.
+- JWT booking authorization: final verification pending.
+
+## 12. Demo Login
+
+Passenger demo account:
+
+- Email: `diya@mail.test`
+- Password: `SeatDesk@2026`
+
+Use this account only in the local development environment.
+
+## 13. Security
+
 - Passwords are hashed using bcrypt.
+- JWT tokens are used for authentication.
+- Protected booking operations require Bearer authentication.
+- The private `.env` file must not be committed to GitHub.
+- `.env.example` is provided as a configuration template.
+- Database files and virtual environments should be excluded from Git.
 
-5. Verification Log
+## 14. CORS
 
-Frontend verification: F1–F10
+The frontend development origin is:
 
-Test| Verification| Result
-F1| Initial trip loading| Tested
-F2| Pune to Goa search| Passed
-F3| Invalid maximum fare| Passed
-F4| Maximum fare filtering| Passed
-F5| No trips found| Tested
-F6| Booking without login| Passed
-F7| Login validation| Passed
-F8| Access token in Local Storage| Passed
-F9| Booking creation| Passed
-F10| Available seat count| Passed
+```text
+http://localhost:5500
+```
 
-Booking verification
+The backend is configured to allow this frontend origin.
 
-- Booking ID: 111
-- Route: Pune to Goa
-- Amount: INR 620
-- Status: Held
-- Available seats after booking: 40
+## 15. Project Status
 
-Seed data verification
+SeatDesk backend, algorithm, AI, advisory and frontend components have been implemented.
 
-Database successfully initialized:
-
-- Users: 20
-- Routes: 10
-- Trips: 50
-- Bookings: 110
-- Ledger entries: 102
-
-Additional verification
-
-Backend and frontend were started successfully. Login returned HTTP 200, and the access token was stored in browser Local Storage.
+Final verification, documentation review and GitHub submission checks remain before assignment submission.

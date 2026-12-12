@@ -27,7 +27,11 @@ SELECT
 FROM trips t
 JOIN routes r ON r.id = t.route_id
 LEFT JOIN bookings b ON b.trip_id = t.id
-GROUP BY t.id
+GROUP BY
+    t.id,
+    r.origin,
+    r.destination,
+    t.total_seats
 ORDER BY t.id;
 
 
@@ -57,5 +61,9 @@ SELECT
 FROM users u
 LEFT JOIN bookings b ON b.passenger_id = u.id
 WHERE u.role = 'passenger'
-GROUP BY u.id, u.full_name
-ORDER BY total_bookings DESC, u.id;
+GROUP BY
+    t.id,
+    r.origin.
+    r.destination,
+    t.total_seats
+ORDER BY t.id;

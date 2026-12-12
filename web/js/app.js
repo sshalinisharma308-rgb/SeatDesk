@@ -7,7 +7,6 @@ function showMessage(text) {
     message.textContent = text;
 }
 
-// Display trips
 function displayTrips(trips) {
     tripList.replaceChildren();
 
@@ -32,7 +31,7 @@ function displayTrips(trips) {
         card.appendChild(operator);
 
         const departure = document.createElement("p");
-        departure.textContent = trip.departure_time;
+        departure.textContent = trip.departure_at;
         card.appendChild(departure);
 
         const fare = document.createElement("p");
@@ -47,43 +46,40 @@ function displayTrips(trips) {
         bookButton.className = "book-btn";
         bookButton.textContent = "Book Now";
         bookButton.dataset.tripId = trip.id;
-        bookButton.dataset.fare = trip.fare_inr;
 
         card.appendChild(bookButton);
         tripList.appendChild(card);
     });
 }
 
-// Search trips
 function searchTrips(updateMessage = true) {
     const origin = document.getElementById("origin").value.trim();
     const destination = document.getElementById("destination").value.trim();
     const maxFare = document.getElementById("max-fare").value.trim();
 
-    if (
-        maxFare !== "" &&
-        (!/^\d+$/.test(maxFare) || Number(maxFare) <= 0)
-    ) {
+    if (maxFare !== "" &&
+        (!/^\d+$/.test(maxFare) || Number(maxFare) <= 0)) {
         showMessage("Max fare must be a positive whole number");
-        return;
+        return Promise.resolve();
     }
 
-    getTrips({
-        origin: origin,
-        destination: destination,
+    return getTrips({
+        origin,
+        destination,
         max_fare: maxFare
     })
-        .then(res => res.json())
-        .then(trips => {
-            displayTrips(trips);
+    .then(res => res.json())
+    .then(data => {
+        const trips = data.items ?? data;
+        displayTrips(trips);
 
-            if (updateMessage) {
-                showMessage(`${trips.length} trips found`);
-            }
-        })
-        .catch(() => {
-            showMessage("Could not reach SeatDesk");
-        });
+        if (updateMessage) {
+            showMessage(`${data.total ?? trips.length} trips found`);
+        }
+    })
+    .catch(() => {
+        showMessage("Could not reach SeatDesk");
+    });
 }
 
 // Load trips when page opens
@@ -103,36 +99,31 @@ loginForm.addEventListener("submit", event => {
     const password = document.getElementById("password").value;
 
     loginUser(email, password)
-        .then(res =>
-            res.json().then(data => ({
-                status: res.status,
-                data: data
-            }))
-        )
-        .then(result => {
-            if (result.status === 200) {
-                localStorage.setItem(
-                    "seatdesk_token",
-                    result.data.access_token
-                );
-
-                showMessage(`Logged in as ${email}`);
-            } else {
-                showMessage(
-                    result.status === 401
-                        ? "Wrong email or password"
-                        : typeof result.data.detail === "string"
-                            ? result.data.detail
-                            : "Login failed"
-                );
-            }
-        })
-        .catch(() => {
-            showMessage("Could not reach SeatDesk");
-        });
+    .then(res =>
+        res.json().then(data => ({
+            status: res.status,
+            data
+        }))
+    )
+    .then(result => {
+        if (result.status === 200) {
+            localStorage.setItem(
+                "seatdesk_token",
+                result.data.access_token
+            );
+            showMessage(`Logged in as ${email}`);
+        } else {
+            showMessage(
+                typeof result.data.detail === "string"
+                    ? result.data.detail
+                    : "Login failed"
+            );
+        }
+    })
+    .catch(() => showMessage("Could not reach SeatDesk"));
 });
 
-// One click listener for booking buttons
+// Exactly one click listener for booking
 tripList.addEventListener("click", event => {
     const button = event.target;
 
@@ -140,7 +131,6 @@ tripList.addEventListener("click", event => {
         return;
     }
 
-    const tripId = button.dataset.tripId;
     const token = localStorage.getItem("seatdesk_token");
 
     if (!token) {
@@ -148,36 +138,29 @@ tripList.addEventListener("click", event => {
         return;
     }
 
-    const payload = JSON.parse(
-        atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))
-    );
+    const tripId = button.dataset.tripId;
 
-    const passengerId = Number(payload.sub);
-    const fare = Number(button.dataset.fare);
-
-    createBooking(tripId, passengerId, fare, token)
-        .then(res =>
-            res.json().then(data => ({
-                status: res.status,
-                data: data
-            }))
-        )
-        .then(result => {
-            if (result.status === 200 || result.status === 201) {
+    createBooking(tripId, token)
+    .then(res =>
+        res.json().then(data => ({
+            status: res.status,
+            data
+        }))
+    )
+    .then(result => {
+        if (result.status === 201) {
+            return searchTrips(false).then(() => {
                 showMessage(
-                    `Seat held: booking #${result.data.id}, INR ${result.data.total_amount}`
+                    `Seat held: booking #${result.data.id}, INR ${result.data.amount_inr}`
                 );
+            });
+        }
 
-                searchTrips(false);
-            } else {
-                showMessage(
-                    typeof result.data.detail === "string"
-                        ? result.data.detail
-                        : "Booking failed"
-                );
-            }
-        })
-        .catch(() => {
-            showMessage("Could not reach SeatDesk");
-        });
+        showMessage(
+            typeof result.data.detail === "string"
+                ? result.data.detail
+                : "Booking failed"
+        );
+    })
+    .catch(() => showMessage("Could not reach SeatDesk"));
 });

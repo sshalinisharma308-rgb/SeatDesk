@@ -1,20 +1,31 @@
+from pydantic import BaseModel, ConfigDict, field_validator
 
-
-from pydantic import BaseModel, ConfigDict, EmailStr
 
 class UserCreate(BaseModel):
     full_name: str
-    email: EmailStr
+    email: str
     password: str
-    role: str = "passenger"
+
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, value):
+        if len(value) < 8:
+            raise ValueError("Password must be at least 8 characters")
+
+        if len(value.encode("utf-8")) > 72:
+            raise ValueError("Password must not exceed 72 bytes")
+
+        return value
+
 
 class UserResponse(BaseModel):
     id: int
     full_name: str
-    email: EmailStr
+    email: str
     role: str
 
     model_config = ConfigDict(from_attributes=True)
+
 
 class LoginRequest(BaseModel):
     email: str
@@ -24,4 +35,3 @@ class LoginRequest(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
-    
