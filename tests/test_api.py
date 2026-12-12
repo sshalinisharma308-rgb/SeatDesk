@@ -1,6 +1,7 @@
 from fastapi.testclient import TestClient
 from main import app
 
+
 client = TestClient(app)
 
 
@@ -17,3 +18,15 @@ def test_required_api_endpoints_are_registered():
     assert "/trips" in paths
     assert "/bookings/" in paths
     assert "/auth/login" in paths
+
+
+def test_booking_requires_authentication():
+    response = client.post(
+        "/bookings/",
+        json={
+            "trip_id": 1,
+            "seats": 1
+        }
+    )
+
+    assert response.status_code == 401
